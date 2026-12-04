@@ -56,7 +56,8 @@ module.exports = async function handler(req, res) {
     return reply(500, { ok: false, error: 'The contact form is not available right now. Please email info@voxiberate.com.' });
   }
   const to = process.env.CONTACT_TO || 'info@voxiberate.com';
-  const from = process.env.CONTACT_FROM || 'Voxiberate website <onboarding@resend.dev>';
+  // CONTACT_FORM is accepted as an alias because the variable was first created under that name.
+  const from = process.env.CONTACT_FROM || process.env.CONTACT_FORM || 'Voxiberate website <onboarding@resend.dev>';
 
   const name = oneLine(`${f.firstName} ${f.lastName}`);
   const rows = [
