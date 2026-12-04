@@ -1,0 +1,13 @@
+{
+  "name": "voxiberate-website",
+  "private": true,
+  "description": "Voxiberate marketing site (static). Built pages live at the repo root; edit src/ and run npm run rebuild.",
+  "scripts": {
+    "rebuild": "node src/build.js"
+  },
+  "devDependencies": {
+    "@babel/standalone": "7.29.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  }
+}

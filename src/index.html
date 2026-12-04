@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voxiberate | Qualitative insight at scale</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="alternate icon" type="image/png" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <meta name="description" content="Run AI-facilitated deliberations with real communities. Reach defensible consensus in days instead of months." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="root"></div>
+
+  <!-- Tweaks panel -->
+  <div class="tweaks" id="tweaks">
+    <h4>Tweaks</h4>
+    <div class="row">
+      <label>Theme</label>
+      <div class="seg" data-key="theme">
+        <button data-val="paper" class="active">Paper</button>
+        <button data-val="dark">Dark</button>
+      </div>
+    </div>
+    <div class="row">
+      <label>Density</label>
+      <div class="seg" data-key="density">
+        <button data-val="airy" class="active">Airy</button>
+        <button data-val="dense">Dense</button>
+      </div>
+    </div>
+    <div class="row">
+      <label>Hero accent</label>
+      <div class="seg" data-key="accent">
+        <button data-val="indigo" class="active">Indigo</button>
+        <button data-val="green">Green</button>
+        <button data-val="coral">Coral</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+  <script type="text/babel" src="logo.jsx"></script>
+  <script type="text/babel" src="swarm.jsx"></script>
+  <script type="text/babel" src="mocks.jsx"></script>
+  <script type="text/babel" src="sections-top.jsx"></script>
+  <script type="text/babel" src="live-consensus.jsx"></script>
+  <script type="text/babel" src="sections-mid.jsx"></script>
+  <script type="text/babel" src="sections-bot.jsx"></script>
+
+  <script type="text/babel">
+    const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+      "theme": "paper",
+      "density": "airy",
+      "accent": "indigo"
+    }/*EDITMODE-END*/;
+
+    const App = () => {
+      const [aud, setAud] = useAud();
+      return (
+        <div data-screen-label="01 Home">
+          <BackgroundSwarm count={120} />
+          <Nav aud={aud} setAud={setAud} />
+          <Hero aud={aud} setAud={setAud} />
+          <LogoStrip />
+          <HowItWorks />
+          <AppPreview />
+          <DeliberationVsChat />
+          <UseCases />
+          <Testimonials />
+          <FAQ />
+          <FinalCTA />
+          <Footer />
+        </div>
+      );
+    };
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+
+    // ===== Tweaks wiring =====
+    const tweaksState = { ...TWEAK_DEFAULTS };
+    const applyTweaks = () => {
+      document.body.classList.toggle('dense', tweaksState.density === 'dense');
+      document.body.classList.toggle('theme-dark', tweaksState.theme === 'dark');
+      const accents = { indigo: '#5b4cf5', green: 'oklch(0.62 0.14 150)', coral: 'oklch(0.65 0.16 30)' };
+      const deeps = { indigo: '#3d2fd0', green: 'oklch(0.5 0.14 150)', coral: 'oklch(0.55 0.18 30)' };
+      const softs = { indigo: '#ece9ff', green: '#dff2e7', coral: '#fde8e3' };
+      document.documentElement.style.setProperty('--brand', accents[tweaksState.accent]);
+      document.documentElement.style.setProperty('--brand-deep', deeps[tweaksState.accent]);
+      document.documentElement.style.setProperty('--brand-soft', softs[tweaksState.accent]);
+    };
+    applyTweaks();
+
+    const panel = document.getElementById('tweaks');
+    panel.querySelectorAll('.seg').forEach(seg => {
+      const key = seg.dataset.key;
+      seg.querySelectorAll('button').forEach(btn => {
+        if (btn.dataset.val === tweaksState[key]) btn.classList.add('active');
+        btn.addEventListener('click', () => {
+          seg.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          tweaksState[key] = btn.dataset.val;
+          applyTweaks();
+          window.parent.postMessage({ type: '__edit_mode_set_keys', edits: { [key]: btn.dataset.val } }, '*');
+        });
+      });
+    });
+
+    window.addEventListener('message', (e) => {
+      if (e.data?.type === '__activate_edit_mode') panel.classList.add('open');
+      if (e.data?.type === '__deactivate_edit_mode') panel.classList.remove('open');
+    });
+    window.parent.postMessage({ type: '__edit_mode_available' }, '*');
+  </script>
+</body>
+</html>
