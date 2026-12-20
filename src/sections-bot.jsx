@@ -266,7 +266,7 @@ const FinalCTA = () => (
           <em style={{ color: 'var(--brand)', fontStyle: 'normal' }}>We'll bring the room.</em>
         </h2>
         <p className="lede" style={{ margin: '0 auto', maxWidth: '58ch' }}>
-          Voxiberate fits hundreds of voices, structured deliberation, and an AI facilitator into a workflow your team can actually run. Tell us what you need to decide, and we'll show you how a deliberation would work for your community.
+          Voxiberate fits hundreds of voices, structured deliberation, and an AI facilitator into a workflow your team can actually run. Whatever your use case, a voxiberation is the best way to get unique qualitative insights at scale and engage with your community to build loyalty and trust.
         </p>
       </div>
     </div>
