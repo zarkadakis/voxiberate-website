@@ -262,7 +262,7 @@ const FinalCTA = () => (
           <span className="dot" />Ready to start
         </div>
         <h2 className="serif h-section" style={{ marginBottom: 28 }}>
-          Bring your hardest question.<br />
+          Bring your hardest questions.<br />
           <em style={{ color: 'var(--brand)', fontStyle: 'normal' }}>We'll bring the room.</em>
         </h2>
         <p className="lede" style={{ margin: '0 auto', maxWidth: '58ch' }}>
