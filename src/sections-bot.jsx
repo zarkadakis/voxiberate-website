@@ -54,24 +54,136 @@ const Testimonials = () => {
   );
 };
 
+// ============ PRICING ============
+const Pricing = () => {
+  const [annual, setAnnual] = React.useState(false);
+  const features = n => [
+    `Up to ${n} participants per voxiberation`,
+    'AI-moderated voxiberations & executive reports',
+    'Surveys only & Chat Rooms',
+    'CSV exports',
+    'Community invite links & multi-day workflows',
+  ];
+  const plans = [
+    { name: 'Huddle', people: 10, monthly: 49, annualMo: 41, year: '490', saves: 98 },
+    { name: 'Jury', people: 50, monthly: 149, annualMo: 124, year: '1,490', saves: 298, popular: true },
+    { name: 'Assembly', people: 100, monthly: 249, annualMo: 208, year: '2,490', saves: 498 },
+  ];
+  const green = '#2f8f62';
+  const toggleBtn = active => ({
+    padding: '9px 20px', borderRadius: 999, fontSize: 14, fontWeight: active ? 600 : 500,
+    background: active ? '#fff' : 'transparent',
+    color: active ? 'var(--ink)' : 'var(--muted)',
+    boxShadow: active ? '0 1px 4px rgba(20,15,70,0.12)' : 'none',
+    transition: 'all 0.15s ease',
+  });
+  const PeopleIcon = () => (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+    </svg>
+  );
+  const Check = () => (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke={green} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flexShrink: 0, marginTop: 2 }}>
+      <path d="M20 6L9 17l-5-5"/>
+    </svg>
+  );
+  return (
+    <section id="pricing">
+      <div className="wrap">
+        <div style={{ marginBottom: 40, maxWidth: 760 }}>
+          <div className="eyebrow" style={{ marginBottom: 20 }}><span className="dot" />Pricing</div>
+          <h2 className="serif h-section">
+            Simple plans. <em style={{ color: 'var(--brand)', fontStyle: 'normal' }}>Unlimited voxiberations.</em>
+          </h2>
+        </div>
+
+        <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 44 }}>
+          <div role="group" aria-label="Billing period" style={{
+            display: 'inline-flex', alignItems: 'center', gap: 4, padding: 5,
+            borderRadius: 999, background: 'var(--paper-2)', border: '1px solid var(--line)',
+          }}>
+            <button aria-pressed={!annual} onClick={() => setAnnual(false)} style={toggleBtn(!annual)}>Monthly</button>
+            <button aria-pressed={annual} onClick={() => setAnnual(true)} style={toggleBtn(annual)}>Annual</button>
+            <span style={{
+              marginLeft: 4, marginRight: 4, padding: '4px 10px', borderRadius: 999,
+              background: '#dff2e7', color: green, fontSize: 12, fontWeight: 600,
+            }}>Save 2 months</span>
+          </div>
+        </div>
+
+        <div className="grid-pricing-3" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 24, alignItems: 'stretch' }}>
+          {plans.map(p => (
+            <div key={p.name} className="card" style={{
+              position: 'relative', padding: '36px 30px 30px', display: 'flex', flexDirection: 'column',
+              background: '#fff',
+              border: p.popular ? '2px solid var(--brand)' : '1px solid var(--line)',
+              boxShadow: p.popular ? '0 24px 50px -30px rgba(61,47,208,0.45)' : 'none',
+            }}>
+              {p.popular && (
+                <div style={{
+                  position: 'absolute', top: -15, left: '50%', transform: 'translateX(-50%)',
+                  background: 'var(--brand)', color: '#fff', borderRadius: 999,
+                  padding: '6px 16px', fontSize: 13, fontWeight: 600, whiteSpace: 'nowrap',
+                  display: 'flex', alignItems: 'center', gap: 6,
+                }}>
+                  <span aria-hidden="true">✦</span> Most Popular
+                </div>
+              )}
+              <h3 style={{ fontSize: 26, fontWeight: 700, letterSpacing: '-0.015em', margin: '0 0 14px' }}>{p.name}</h3>
+              <div style={{ display: 'flex', alignItems: 'baseline', gap: 6 }}>
+                <span style={{ fontSize: 48, fontWeight: 700, letterSpacing: '-0.03em', lineHeight: 1 }}>${annual ? p.annualMo : p.monthly}</span>
+                <span style={{ fontSize: 18, color: 'var(--muted)' }}>/mo</span>
+              </div>
+              <div style={{ fontSize: 15, color: 'var(--muted)', marginTop: 10, minHeight: 24 }}>
+                {annual
+                  ? <span>${p.year}/year – <strong style={{ color: green, fontWeight: 600 }}>saves ${p.saves}/year</strong></span>
+                  : 'Billed monthly'}
+              </div>
+              <div style={{
+                display: 'flex', alignItems: 'center', gap: 12, margin: '24px 0',
+                padding: '14px 18px', borderRadius: 12, background: 'var(--paper-2)',
+                border: '1px solid var(--line)', fontWeight: 600, fontSize: 16,
+              }}>
+                <span style={{ color: 'var(--brand)', display: 'flex' }}><PeopleIcon /></span>
+                Up to {p.people} participants
+              </div>
+              <ul style={{ listStyle: 'none', margin: '0 0 28px', padding: 0, flex: 1 }}>
+                {features(p.people).map(f => (
+                  <li key={f} style={{ display: 'flex', gap: 12, fontSize: 15, color: 'var(--ink-2)', lineHeight: 1.45, marginBottom: 14 }}>
+                    <Check />{f}
+                  </li>
+                ))}
+              </ul>
+              <a href="/contact-us.html" aria-label={'Get ' + p.name} className={'btn ' + (p.popular ? 'btn-brand' : 'btn-ghost')}
+                style={{ justifyContent: 'center', width: '100%', padding: '14px 20px', fontSize: 16, fontWeight: 600 }}>
+                Get
+              </a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
 // ============ FAQ ============
 const FAQ = () => {
   const items = [
     {
       q: 'How is this different from a survey or focus group?',
-      a: 'Surveys give you what people will admit on a form. Focus groups give you what eight people will say in a room. Voxiberate runs structured deliberations with hundreds of voices over hours or days. Long enough for people to think, push back, and find common ground.',
+      a: 'Voxiberate is much bigger than a survey or a focus group tool. It is a complete AI platform for qualitative insights that includes best practices from deliberative democracy and deep analytics.',
     },
     {
       q: 'What does the AI facilitator actually do?',
-      a: 'It keeps the conversation balanced. It surfaces minority views, asks follow-ups, summarizes where the group agrees and disagrees, and gives dominant voices a nudge to make room. It never invents content. It shapes the dynamics so the humans do the deciding.',
+      a: 'It keeps conversations balanced, surfaces minority views, summarizes where the community agrees or disagrees, and gives dominant voices a nudge to make room. It never invents content. It remains neutral so that humans do the talking and the deciding.',
     },
     {
-      q: 'How are community members rewarded?',
-      a: 'Each ask carries a budget set by the researcher. Members earn a share based on engagement quality: thoughtful contributions, building on what others said, returning for follow-ups. Pay-out lands in your wallet when the session closes.',
+      q: 'How are community members incentivized?',
+      a: 'We are constantly developing new product features, and we will be releasing a comprehensive member reward scheme soon.',
     },
     {
       q: 'Can I bring my own community?',
-      a: 'Yes. Invite your customers, members, employees, or constituents directly. Voxiberate handles facilitation and analysis. Or use our recruited panels when you need representativeness you don\'t already have.',
+      a: 'Yes. Invite your customers, members, employees, or constituents directly by uploading a csv file with their details or by sending them an invitation link. Voxiberate handles all communications during a voxiberation.',
     },
     {
       q: 'How do you prevent bots and bad actors?',
@@ -219,6 +331,7 @@ const Footer = () => (
 );
 
 window.Testimonials = Testimonials;
+window.Pricing = Pricing;
 window.FAQ = FAQ;
 window.FinalCTA = FinalCTA;
 window.Footer = Footer;

@@ -1,12 +1,12 @@
-// HOW IT WORKS, DELIBERATION VS CHAT, USE CASES
+// HOW IT WORKS, WHY VOXIBERATE, USE CASES
 
 // ============ HOW IT WORKS (researcher / member toggleable) ============
 const HowItWorks = () => {
   const researcherSteps = [
-    { n: '01', t: 'Frame the ask', d: 'Pose an open question about a product, policy, or hypothesis. Set the community criteria and reward budget. Five minutes of setup.' },
-    { n: '02', t: 'We assemble a community', d: 'We recruit a representative panel from your members or our network. Demographics, expertise, geography: your call.' },
-    { n: '03', t: 'AI facilitates the deliberation', d: 'Our facilitator AI surfaces minority views, breaks deadlocks, and asks the follow-ups a moderator would. Every voice stays in the conversation, not just the loudest.' },
-    { n: '04', t: 'You read the consensus', d: 'Get the converged answer, the live disagreements, the surprising minority views. Quotes you can act on. Insight you can defend.' },
+    { n: '01', t: 'Build a workflow', d: 'Create a voxiberation by combining media, polls, surveys and open questions into a workflow - and schedule it. Select between synchronous and asynchronous.' },
+    { n: '02', t: 'Invite a community', d: 'Upload your community or send them a link so they may join the voxiberation.' },
+    { n: '03', t: 'AI facilitates', d: 'Our AI agent takes care of the voxiberation end-to-end. It surfaces minority views and breaks deadlocks. Every voice stays in the conversation.' },
+    { n: '04', t: 'You read the insights', d: 'At the end of the voxiberation access the analytics and discover convergent views, disagreements and surprising minority views. Quotes you can act on. Insights you can defend.' },
   ];
   const memberSteps = [
     { n: '01', t: 'Pick a deliberation', d: 'Browse open asks from researchers, brands, and policy teams. Filter by reward, topic, time commitment. Join in one tap.' },
@@ -28,7 +28,7 @@ const HowItWorks = () => {
           </div>
           <p className="lede" style={{ paddingTop: 60 }}>
             <span data-aud="researcher" className="aud-active">
-              Stop extrapolating from a focus group of just a few persons. Voxiberate runs structured deliberations with hundreds of voices and reports the signal, not the noise.
+              Use Voxiberate to harness collective intelligence, accelerate decision-making and capture diverse opinions by massively reducing the administrative cost of focus groups and qualitative research.
             </span>
             <span data-aud="member">
               This isn't another survey site. You're a participant in real decisions, paid for your time and your thinking.
@@ -59,83 +59,57 @@ const StepGrid = ({ steps }) => (
   </div>
 );
 
-// ============ APP PREVIEW ============
-const AppPreview = () => (
-  <section id="preview" style={{ paddingTop: 120 }}>
-    <div className="wrap">
-      <div style={{ marginBottom: 48, display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: 40 }}>
-        <div>
-          <div className="eyebrow" style={{ marginBottom: 16 }}><span className="dot" />Inside the product</div>
-          <h2 className="serif h-section" style={{ maxWidth: '14ch' }}>
-            <span data-aud="researcher" className="aud-active">A research command center, not another inbox.</span>
-            <span data-aud="member">A real conversation, with real stakes.</span>
-          </h2>
-        </div>
-      </div>
-      <div data-aud="researcher" className="aud-active">
-        <DashboardMock />
-      </div>
-      <div data-aud="member">
-        <DeliberationMock />
-      </div>
-    </div>
-  </section>
-);
-
-// ============ DELIBERATION VS CHAT ============
-const DeliberationVsChat = () => {
-  const rows = [
-    { k: 'Goal', chat: 'Open conversation', delib: 'Find consensus on a question' },
-    { k: 'Facilitation', chat: 'None. Fastest typer wins.', delib: 'AI surfaces minority views, breaks deadlocks' },
-    { k: 'Participation', chat: '20% of people post 80% of replies', delib: 'Equal voice, structured turns' },
-    { k: 'Output', chat: 'A scrolling thread', delib: 'A converged answer + the disagreements' },
-    { k: 'Incentive', chat: 'None', delib: 'Members are paid for thoughtful participation' },
-    { k: 'Scale', chat: 'Breaks past ~50 people', delib: 'Designed for hundreds, validated up to thousands' },
+// ============ WHY VOXIBERATE ============
+const WhyVoxiberate = () => {
+  const points = [
+    'No scheduling headaches',
+    'Asynchronous workflows',
+    'Participants contribute at their convenience',
+    'AI-powered synthesis of qualitative responses',
+    'Capture diverse perspectives',
+    'Reduce research and analysis costs',
+    'Reduce administrative costs',
+    'Unlimited research sessions for a fixed monthly fee',
   ];
   return (
-    <section id="vs" style={{ background: 'var(--ink)', color: '#fff' }}>
+    <section id="why" style={{ background: 'var(--ink)', color: '#fff' }}>
       <div className="wrap">
-        <div className="grid-2col-vs" style={{ display: 'grid', gridTemplateColumns: '1fr 1.3fr', gap: 80, alignItems: 'center' }}>
+        <div className="grid-2col-vs" style={{ display: 'grid', gridTemplateColumns: '1fr 1.1fr', gap: 80, alignItems: 'center' }}>
           <div>
-            <div className="eyebrow on-dark" style={{ marginBottom: 20 }}><span className="dot" />Deliberation ≠ chat</div>
+            <div className="eyebrow on-dark" style={{ marginBottom: 20 }}><span className="dot" />Why Voxiberate</div>
             <h2 className="serif h-section" style={{ marginBottom: 24 }}>
-              A group chat scales <em style={{ color: '#f5b945', fontStyle: 'normal' }}>volume.</em><br/>
-              A deliberation scales <em style={{ color: '#3fa977', fontStyle: 'normal' }}>signal.</em>
+              Better insights.<br/>
+              <em style={{ color: '#3fa977', fontStyle: 'normal' }}>Less work.</em>
             </h2>
             <p className="lede" style={{ color: 'rgba(255,255,255,0.7)', maxWidth: '46ch' }}>
-              Chat tools weren't built to find truth in a crowd. Voxiberate is. It draws on decades of deliberative-democracy research and a facilitator AI built for the job.
+              Run AI-powered asynchronous focus groups, uncover collective insights and deliver results to your clients faster.
             </p>
           </div>
-          <div className="vs-table" style={{
+          <ul style={{
+            listStyle: 'none', margin: 0, padding: 0,
             background: '#15151f',
             borderRadius: 18,
             border: '1px solid #25253a',
             overflow: 'hidden',
           }}>
-            <div style={{
-              display: 'grid', gridTemplateColumns: '1.2fr 1fr 1.3fr',
-              padding: '14px 20px', borderBottom: '1px solid #25253a',
-              fontFamily: 'JetBrains Mono, monospace', fontSize: 11,
-              color: 'rgba(255,255,255,0.5)', textTransform: 'uppercase', letterSpacing: '0.1em'
-            }}>
-              <div></div>
-              <div>Group chat</div>
-              <div style={{ color: '#a89cff' }}>Voxiberate</div>
-            </div>
-            {rows.map((r, i) => (
-              <div key={r.k} style={{
-                display: 'grid', gridTemplateColumns: '1.2fr 1fr 1.3fr',
-                padding: '16px 20px',
-                borderBottom: i < rows.length - 1 ? '1px solid #25253a' : 'none',
-                fontSize: 13.5,
-                alignItems: 'center',
+            {points.map((p, i) => (
+              <li key={p} style={{
+                display: 'flex', alignItems: 'center', gap: 14,
+                padding: '16px 22px',
+                borderBottom: i < points.length - 1 ? '1px solid #25253a' : 'none',
+                fontSize: 15, fontWeight: 500, color: '#fff',
               }}>
-                <div style={{ color: '#a8a8b8', fontSize: 12, textTransform: 'uppercase', letterSpacing: '0.06em' }}>{r.k}</div>
-                <div style={{ color: 'rgba(255,255,255,0.55)' }}>{r.chat}</div>
-                <div style={{ color: '#fff', fontWeight: 500 }}>{r.delib}</div>
-              </div>
+                <span aria-hidden="true" style={{
+                  width: 22, height: 22, borderRadius: 999, flexShrink: 0,
+                  background: 'rgba(63,169,119,0.16)', color: '#3fa977',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                }}>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+                </span>
+                {p}
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </div>
     </section>
@@ -164,7 +138,7 @@ const UseCases = () => {
       color: '#e85a4d',
       title: 'Help members feel heard, not just polled.',
       ex: '"Should we restructure annual fees? Here\'s the trade-off…"',
-      who: 'Associations · DAOs · Co-ops',
+      who: 'Associations · Clubs · Co-ops',
     },
     {
       tag: 'EMPLOYEE DELIBERATION',
@@ -208,6 +182,5 @@ const UseCases = () => {
 };
 
 window.HowItWorks = HowItWorks;
-window.AppPreview = AppPreview;
-window.DeliberationVsChat = DeliberationVsChat;
+window.WhyVoxiberate = WhyVoxiberate;
 window.UseCases = UseCases;
