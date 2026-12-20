@@ -29,7 +29,7 @@ const Testimonials = () => {
     <section style={{ background: 'rgba(243, 241, 232, 0.82)', backdropFilter: 'blur(2px)', WebkitBackdropFilter: 'blur(2px)' }}>
       <div className="wrap">
         <div style={{ marginBottom: 56, maxWidth: 760 }}>
-          <div className="eyebrow" style={{ marginBottom: 20 }}><span className="dot" />What partners say</div>
+          <div className="eyebrow" style={{ marginBottom: 20 }}><span className="dot" />What customers say</div>
           <h2 className="serif h-section">
             From the people who put it to work.
           </h2>
