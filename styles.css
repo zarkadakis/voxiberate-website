@@ -217,6 +217,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 500; letter-spacing: -0.02em; line-heig
   .grid-step-4 { grid-template-columns: 1fr 1fr !important; }
   .grid-cases-2 { grid-template-columns: 1fr !important; }
   .grid-quotes-3 { grid-template-columns: 1fr !important; }
+  .grid-pricing-3 { grid-template-columns: 1fr !important; gap: 32px !important; max-width: 480px; margin: 0 auto; }
 
   /* --- FAQ: kill sticky on mobile so the heading doesn't lock up --- */
   .faq-side { position: static !important; }

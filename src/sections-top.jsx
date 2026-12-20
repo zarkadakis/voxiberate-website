@@ -125,7 +125,7 @@ const Hero = ({ aud, setAud }) => {
               The hive mind, <em style={{ color: 'var(--brand)', fontStyle: 'normal' }}>uncensored.</em>
             </h1>
             <p className="lede" style={{ marginBottom: 0 }}>
-              Voxiberate runs AI-facilitated deliberations and turns scattered opinions into qualitative insight at scale. Used by researchers and community leaders worldwide to understand how communities think, deliberate and find consensus.
+              Voxiberate combines surveys, polls, chat rooms, and AI-facilitated deliberations to turn scattered opinions into qualitative insights at scale. Used by researchers and community leaders to understand how communities and consumer groups think and find consensus.
             </p>
           </div>
 
@@ -141,13 +141,13 @@ const Hero = ({ aud, setAud }) => {
           <div className="hero-track" data-hero-track style={{ paddingTop: 56 }}>
             <HeroScrollBeat first phase="01" tag="Opening"
               title="Everyone’s voice matters. Positions diverge."
-              body="Members of a community join the deliberation online. Opinions scatter in every direction. Unlike surveys and focus groups that flatten and drown diverse views, Voxiberate enables truly democratic deliberations among equals." />
+              body="Members of a community join a voxiberation. The workflow you have set up guides them through a series of steps that include polls, surveys, reacting to media and participating in deliberations." />
             <HeroScrollBeat phase="02" tag="Exchange"
               title="They reply, agree, or push back."
-              body="Our facilitation AI keeps deliberations civil, balanced, and on topic. The loudest voices don’t necessarily win. The quiet ones are always heard. Opinions are clustered." />
+              body="In a deliberation our AI agent facilitates keeping conversations civil, balanced and on topic. The loudest voices don’t necessarily win. The quiet ones are always heard. Opinions are clustered and analyzed." />
             <HeroScrollBeat phase="03" tag="Convergence"
               title="Shared ground surfaces."
-              body="The clusters start to merge. The AI identifies points of agreement, flags genuine disagreement, and reports the signal the group is actually making, not the loudest version of it." />
+              body="Clusters start to merge. Our AI agent identifies points of agreement, flags genuine disagreement, and reports deep insights into the dynamics of group discussions." />
           </div>
         </div>
       </div>
