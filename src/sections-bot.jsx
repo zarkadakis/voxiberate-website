@@ -268,6 +268,9 @@ const FinalCTA = () => (
         <p className="lede" style={{ margin: '0 auto', maxWidth: '58ch' }}>
           Voxiberate fits hundreds of voices, structured deliberation, and an AI facilitator into a workflow your team can actually run. Whatever your use case, a voxiberation is the best way to get unique qualitative insights at scale and engage with your community to build loyalty and trust.
         </p>
+        <a href="/contact-us.html" className="btn btn-brand" style={{ marginTop: 36, padding: '16px 30px', fontSize: 16, fontWeight: 600 }}>
+          Contact Us <span className="arrow" aria-hidden="true">→</span>
+        </a>
       </div>
     </div>
   </section>
@@ -299,7 +302,7 @@ const Footer = () => (
             Qualitative insights at scale.
           </p>
           <div style={{ display: 'flex', gap: 14, marginTop: 20 }}>
-            <a href="https://www.linkedin.com/company/voxiberate/?viewAsMember=true" target="_blank" rel="noopener noreferrer"
+            <a href="https://www.linkedin.com/company/voxiberate" target="_blank" rel="noopener noreferrer"
               aria-label="LinkedIn"
               style={{ width: 36, height: 36, borderRadius: 8, background: 'rgba(255,255,255,0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'rgba(255,255,255,0.85)' }}>
               <SocialIcon kind="linkedin" />

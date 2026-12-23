@@ -60,8 +60,24 @@ const BackgroundSwarm = ({ count = 110 }) => {
     });
     window.addEventListener('mouseleave', () => { mouse.active = false; });
 
+    // The swarm fades out as the FAQ approaches and is gone by the time the FAQ enters
+    // the viewport, so it never runs over the text there or in the closing CTA below it.
+    const closingFade = () => {
+      const faq = document.getElementById('faq');
+      if (!faq) return 1;
+      const gap = faq.getBoundingClientRect().top - H; // px until the FAQ enters the viewport
+      return Math.max(0, Math.min(1, gap / (H * 0.25)));
+    };
+
     let raf;
     const tick = () => {
+      const fade = closingFade();
+      canvas.style.opacity = fade;
+      if (fade === 0) {
+        raf = requestAnimationFrame(tick);
+        return;
+      }
+
       // Convergence curve: 0 at top, ramps to 1 by ~85% scroll.
       const conv = Math.max(0, Math.min(1, scrollT / 0.85));
       const eased = conv < 0.5 ? 2*conv*conv : 1 - Math.pow(-2*conv+2, 2)/2;

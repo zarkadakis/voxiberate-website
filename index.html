@@ -488,8 +488,24 @@ const BackgroundSwarm = ({
     window.addEventListener('mouseleave', () => {
       mouse.active = false;
     });
+
+    // The swarm fades out as the FAQ approaches and is gone by the time the FAQ enters
+    // the viewport, so it never runs over the text there or in the closing CTA below it.
+    const closingFade = () => {
+      const faq = document.getElementById('faq');
+      if (!faq) return 1;
+      const gap = faq.getBoundingClientRect().top - H; // px until the FAQ enters the viewport
+      return Math.max(0, Math.min(1, gap / (H * 0.25)));
+    };
     let raf;
     const tick = () => {
+      const fade = closingFade();
+      canvas.style.opacity = fade;
+      if (fade === 0) {
+        raf = requestAnimationFrame(tick);
+        return;
+      }
+
       // Convergence curve: 0 at top, ramps to 1 by ~85% scroll.
       const conv = Math.max(0, Math.min(1, scrollT / 0.85));
       const eased = conv < 0.5 ? 2 * conv * conv : 1 - Math.pow(-2 * conv + 2, 2) / 2;
@@ -2465,7 +2481,19 @@ const FinalCTA = () => /*#__PURE__*/React.createElement("section", {
     margin: '0 auto',
     maxWidth: '58ch'
   }
-}, "Voxiberate fits hundreds of voices, structured deliberation, and an AI facilitator into a workflow your team can actually run. Whatever your use case, a voxiberation is the best way to get unique qualitative insights at scale and engage with your community to build loyalty and trust."))));
+}, "Voxiberate fits hundreds of voices, structured deliberation, and an AI facilitator into a workflow your team can actually run. Whatever your use case, a voxiberation is the best way to get unique qualitative insights at scale and engage with your community to build loyalty and trust."), /*#__PURE__*/React.createElement("a", {
+  href: "contact-us.html",
+  className: "btn btn-brand",
+  style: {
+    marginTop: 36,
+    padding: '16px 30px',
+    fontSize: 16,
+    fontWeight: 600
+  }
+}, "Contact Us ", /*#__PURE__*/React.createElement("span", {
+  className: "arrow",
+  "aria-hidden": "true"
+}, "\u2192")))));
 
 // ============ FOOTER ============
 const SocialIcon = ({
@@ -2530,7 +2558,7 @@ const Footer = () => /*#__PURE__*/React.createElement("footer", {
     marginTop: 20
   }
 }, /*#__PURE__*/React.createElement("a", {
-  href: "https://www.linkedin.com/company/voxiberate/?viewAsMember=true",
+  href: "https://www.linkedin.com/company/voxiberate",
   target: "_blank",
   rel: "noopener noreferrer",
   "aria-label": "LinkedIn",
